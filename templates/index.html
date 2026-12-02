@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOPORA | Everything You Love</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+    <p>✨ BIGGEST SALE IS LIVE! Get up to 70% OFF on selected products</p>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        SHOP<span>ORA</span><small>.</small>
+    </div>
+
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#deals">Today's Deals</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="icon-btn" onclick="showCart()" aria-label="Shopping cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="icon-btn" aria-label="Account">
+            <i class="fa-regular fa-user"></i>
+        </button>
+    </div>
+
+</header>
+
+<!-- SEARCH BAR -->
+<div class="search-wrapper">
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input type="text" id="searchInput"
+        placeholder="Search for products, brands and more...">
+
+        <button onclick="searchProducts()">Search</button>
+    </div>
+</div>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">THE ULTIMATE SHOPPING DESTINATION</span>
+
+        <h1>
+            Discover Your
+            <span>Style.</span>
+            Define Your World.
+        </h1>
+
+        <p>
+            Explore thousands of amazing products.
+            Shop smarter, live better and enjoy exclusive deals.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#products" class="primary-btn">
+                Explore Collection <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#categories" class="secondary-btn">
+                Browse Categories
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>10K+</h3>
+                <p>Products</p>
+            </div>
+
+            <div>
+                <h3>5K+</h3>
+                <p>Happy Customers</p>
+            </div>
+
+            <div>
+                <h3>4.9★</h3>
+                <p>Customer Rating</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+        alt="Premium shopping collection">
+
+        <div class="floating-card">
+            <span>🔥 Limited Time Offer</span>
+            <h3>Up to 70% OFF</h3>
+            <p>Grab your favourites now!</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+<section class="benefits">
+
+    <div class="benefit">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div>
+            <h4>Free Delivery</h4>
+            <p>On selected orders</p>
+        </div>
+    </div>
+
+    <div class="benefit">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+            <h4>Secure Shopping</h4>
+            <p>Protected payments</p>
+        </div>
+    </div>
+
+    <div class="benefit">
+        <i class="fa-solid fa-rotate-left"></i>
+        <div>
+            <h4>Easy Returns</h4>
+            <p>Simple return process</p>
+        </div>
+    </div>
+
+    <div class="benefit">
+        <i class="fa-solid fa-headset"></i>
+        <div>
+            <h4>24/7 Support</h4>
+            <p>We're here to help</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories section" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <span class="sub-heading">EXPLORE COLLECTIONS</span>
+            <h2>Shop By Category</h2>
+        </div>
+        <a href="#products">View All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card" onclick="filterCategory('Electronics')">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500">
+            <div><h3>Electronics</h3><p>Explore gadgets</p></div>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Fashion')">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500">
+            <div><h3>Fashion</h3><p>Upgrade your style</p></div>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Beauty')">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500">
+            <div><h3>Beauty</h3><p>Feel beautiful</p></div>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Home')">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500">
+            <div><h3>Home & Living</h3><p>Make it beautiful</p></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEAL BANNER -->
+<section class="deal-banner" id="deals">
+
+    <div>
+        <span>EXCLUSIVE SHOPORA DEAL</span>
+        <h2>Upgrade Your Lifestyle<br>Without Breaking the Bank.</h2>
+        <p>Discover premium products at unbeatable prices.</p>
+        <a href="#products">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="deal-icon">
+        <i class="fa-solid fa-tags"></i>
+        <h2>70%</h2>
+        <p>OFF</p>
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+<section class="products-section section" id="products">
+
+    <div class="section-heading">
+        <div>
+            <span class="sub-heading">HANDPICKED FOR YOU</span>
+            <h2>Trending Products</h2>
+        </div>
+
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Sort By: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterCategory('All', this)">All</button>
+        <button class="filter-btn" onclick="filterCategory('Electronics', this)">Electronics</button>
+        <button class="filter-btn" onclick="filterCategory('Fashion', this)">Fashion</button>
+        <button class="filter-btn" onclick="filterCategory('Beauty', this)">Beauty</button>
+        <button class="filter-btn" onclick="filterCategory('Home', this)">Home</button>
+        <button class="filter-btn" onclick="filterCategory('Accessories', this)">Accessories</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+        {% for product in products %}
+
+        <div class="product-card"
+             data-category="{{ product.category }}"
+             data-name="{{ product.name|lower }}"
+             data-price="{{ product.price }}">
+
+            <div class="product-image">
+
+                <span class="discount-badge">
+                    {{ product.discount }}% OFF
+                </span>
+
+                <img src="{{ product.image }}"
+                alt="{{ product.name }}" loading="lazy">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">{{ product.category }}</span>
+
+                <h3>{{ product.name }}</h3>
+
+                <div class="rating">
+                    <span><i class="fa-solid fa-star"></i> {{ product.rating }}</span>
+                    <small>({{ product.reviews }} reviews)</small>
+                </div>
+
+                <div class="price-row">
+                    <h3>₹{{ product.price }}</h3>
+                    <del>₹{{ product.old_price }}</del>
+                </div>
+
+                <button class="add-cart"
+                onclick="addToCart({{ product.id }})">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="no-results" id="noResults" style="display:none">
+        No products found. Try another search.
+    </p>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+
+    <div>
+        <span>STAY IN THE LOOP</span>
+        <h2>Get Exclusive Deals & Offers</h2>
+        <p>Subscribe to receive exciting deals and shopping updates.</p>
+    </div>
+
+    <form onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+            <h2 class="logo">SHOP<span>ORA</span><small>.</small></h2>
+            <p>Your favourite destination for fashion, electronics,
+            beauty and everything that makes life better.</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#categories">Categories</a>
+            <a href="#deals">Offers</a>
+        </div>
+
+        <div>
+            <h3>Customer Service</h3>
+            <a href="#">Contact Us</a>
+            <a href="#">FAQs</a>
+            <a href="#">Shipping Policy</a>
+            <a href="#">Return Policy</a>
+        </div>
+
+        <div>
+            <h3>My Account</h3>
+            <a href="#">My Profile</a>
+            <a href="#">My Orders</a>
+            <a href="#">Wishlist</a>
+            <a href="#">Shopping Cart</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 SHOPORA. All Rights Reserved.</p>
+        <p>Designed with ❤️ for Smart Shopping.</p>
+    </div>
+
+</footer>
+
+
+<!-- CART MODAL -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
+
+    <div class="cart-panel" onclick="event.stopPropagation()">
+
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-bag-shopping"></i> Your Cart</h2>
+            <button onclick="hideCart()">&times;</button>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+            Your cart is empty.
+        </div>
+
+        <div class="cart-footer">
+            <h3>Total: <span id="cartTotal">₹0</span></h3>
+            <button onclick="checkout()">Proceed to Checkout</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="toast" class="toast">Product added to cart!</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
